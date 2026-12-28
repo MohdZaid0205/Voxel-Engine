@@ -29,6 +29,12 @@ Engine::u32 Engine::Application::get_y() { return _application_y; }
 Engine::u32 Engine::Application::get_w() { return _application_w; }
 Engine::u32 Engine::Application::get_h() { return _application_h; }
 
+void Engine::Application::set_title(String title) { _application_title = title; }
+void Engine::Application::set_x(u32 x) { _application_x = x; }
+void Engine::Application::set_y(u32 y) { _application_y = y; }
+void Engine::Application::set_w(u32 w) { _application_w = w; }
+void Engine::Application::set_h(u32 h) { _application_h = h; }
+
 int main() {
 	return 0;
 }
