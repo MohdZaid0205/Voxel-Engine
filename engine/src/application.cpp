@@ -1,5 +1,7 @@
 #include "application.hpp"
 
+#pragma region Engine::Application Implementation
+
 Engine::Application::Application(String title, u32 x, u32 y, u32 w, u32 h) {
 	_application_title = title;
 	_application_x = x;
@@ -23,6 +25,12 @@ Engine::Application::Application(String title, u32 w, u32 h) {
 
 }
 
+Engine::Application::~Application() = default;
+
+#pragma endregion
+
+#pragma region Application Getters & Setters
+
 Engine::String Engine::Application::get_title() { return _application_title; }
 Engine::u32 Engine::Application::get_x() { return _application_x; }
 Engine::u32 Engine::Application::get_y() { return _application_y; }
@@ -34,6 +42,8 @@ void Engine::Application::set_x(u32 x) { _application_x = x; }
 void Engine::Application::set_y(u32 y) { _application_y = y; }
 void Engine::Application::set_w(u32 w) { _application_w = w; }
 void Engine::Application::set_h(u32 h) { _application_h = h; }
+
+#pragma endregion
 
 int main() {
 	return 0;
