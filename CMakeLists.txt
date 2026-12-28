@@ -62,8 +62,8 @@ file(GLOB_RECURSE ENGINE_GTESTS_FILES "${ENGINE_TST_INP_DIR}/*.cpp"  "${ENGINE_T
 source_group("Resources Files"      FILES ${ENGINE_RESSRC_FILES})
 source_group("Documentation Files"  FILES ${ENGINE_DOCSRC_FILES})
 
-add_library                 (Engine SHARED  "${ENGINE_SOURCE_FILES}")
-# add_executable                 (Engine  "${ENGINE_SOURCE_FILES}")
+# add_library                 (Engine SHARED  "${ENGINE_SOURCE_FILES}")
+add_executable              (Engine  "${ENGINE_SOURCE_FILES}")
 target_sources              (Engine PRIVATE "${GLAD_SOURCE_FILES}"  )
 target_sources              (Engine PRIVATE "${ENGINE_DOCSRC_FILES}")
 target_sources              (Engine PRIVATE "${ENGINE_RESSRC_FILES}") 
