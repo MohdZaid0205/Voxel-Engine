@@ -45,6 +45,21 @@ void Engine::Application::set_h(u32 h) { _application_h = h; }
 
 #pragma endregion
 
+#pragma region Application Exceptions and Warnings
+Engine::Attempt::Status Engine::ApplicationCreationException(String message){
+	return Engine::Attempt::makeError("ApplicationCreationException", message);
+}
+Engine::Attempt::Status Engine::ApplicationUpdationException(String message){
+	return Engine::Attempt::makeError("ApplicationUpdationException", message);
+}
+#pragma endregion
+
 int main() {
+	auto application = Engine::Attempt::to(Engine::create_application)
+		.does("Create application for use", "invoke:create_application"_B, ".")
+		.pass("Sucessfully created application instance.")
+		.fail("Failed to initilize application instance.")
+		.execute();
+	//if (application.has_value())
 	return 0;
 }

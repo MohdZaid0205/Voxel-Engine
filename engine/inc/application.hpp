@@ -47,5 +47,15 @@ namespace Engine {
 		void (*_application_h_callback)(u32);
 
 	};
+	
+#pragma region Exceptions and Warning
+	Engine::Attempt::Status ApplicationCreationException(String message);
+	Engine::Attempt::Status ApplicationUpdationException(String message);
+#pragma endregion
+
+#pragma region Application subclassing creation API
+	// ENGINE_API Expected<Application*> create_application();
+	extern Expected<Application*> create_application();
+#pragma endregion
 
 }
