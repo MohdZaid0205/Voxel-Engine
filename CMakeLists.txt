@@ -94,39 +94,39 @@ set_target_properties(Engine PROPERTIES VS_GLOBAL_ResolveNuGetPackages "false" )
 # gtest_discover_tests        (EngineTests)
 
 
-set(EDITOR_BSE_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )
-set(EDITOR_XML_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )
-set(EDITOR_SRC_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )
-set(EDITOR_DOX_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )   # TODO: create documentaion
-set(EDITOR_RES_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )   # TODO: create resource dir
-set(EDITOR_APP_INP_FIL "${CMAKE_SOURCE_DIR}/editor/App.xaml"    )
-set(EDITOR_APP_CON_FIL "${CMAKE_SOURCE_DIR}/editor/App.cs.in"   )
+# set(EDITOR_BSE_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )
+# set(EDITOR_XML_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )
+# set(EDITOR_SRC_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )
+# set(EDITOR_DOX_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )   # TODO: create documentaion
+# set(EDITOR_RES_INP_DIR "${CMAKE_SOURCE_DIR}/editor"             )   # TODO: create resource dir
+# set(EDITOR_APP_INP_FIL "${CMAKE_SOURCE_DIR}/editor/App.xaml"    )
+# set(EDITOR_APP_CON_FIL "${CMAKE_SOURCE_DIR}/editor/App.cs.in"   )
 
 # [ EDITOR ]:
-file(GLOB_RECURSE EDITOR_SOURCE_FILES "${EDITOR_SRC_INP_DIR}/*.cs"   "${EDITOR_SRC_INP_DIR}/*.cs*"   )
-file(GLOB_RECURSE EDITOR_WPF_UI_FILES "${EDITOR_XML_INP_DIR}/*.xaml" "${EDITOR_XML_INP_DIR}/*.xaml.*")
-file(GLOB_RECURSE EDITOR_WPF_RS_FILES CONFIGURE_DEPENDS "${EDITOR_XML_INP_DIR}/*.png"  "${EDITOR_XML_INP_DIR}/*.svg"   )
+# file(GLOB_RECURSE EDITOR_SOURCE_FILES "${EDITOR_SRC_INP_DIR}/*.cs"   "${EDITOR_SRC_INP_DIR}/*.cs*"   )
+# file(GLOB_RECURSE EDITOR_WPF_UI_FILES "${EDITOR_XML_INP_DIR}/*.xaml" "${EDITOR_XML_INP_DIR}/*.xaml.*")
+# file(GLOB_RECURSE EDITOR_WPF_RS_FILES CONFIGURE_DEPENDS "${EDITOR_XML_INP_DIR}/*.png"  "${EDITOR_XML_INP_DIR}/*.svg"   )
 
 # GENERATE CONFIG
-file(REAL_PATH "${CMAKE_SOURCE_DIR}"    SOURCE_DIRECTORY_PATH       )
-file(REAL_PATH "${ENGINE_BSE_INP_DIR}"  ENGINE_DIRECTORY_PATH       )
-file(REAL_PATH "${EDITOR_BSE_INP_DIR}"  EDITOR_DIRECTORY_PATH       )
+# file(REAL_PATH "${CMAKE_SOURCE_DIR}"    SOURCE_DIRECTORY_PATH       )
+# file(REAL_PATH "${ENGINE_BSE_INP_DIR}"  ENGINE_DIRECTORY_PATH       )
+# file(REAL_PATH "${EDITOR_BSE_INP_DIR}"  EDITOR_DIRECTORY_PATH       )
 
-set(GENERATED_CONF_FILE "${CMAKE_CURRENT_BINARY_DIR}/App.cs"        )
-configure_file(${EDITOR_APP_CON_FIL} "${GENERATED_CONF_FILE}" @ONLY )
+# set(GENERATED_CONF_FILE "${CMAKE_CURRENT_BINARY_DIR}/App.cs"        )
+# configure_file(${EDITOR_APP_CON_FIL} "${GENERATED_CONF_FILE}" @ONLY )
 
-add_executable       (Editor "${EDITOR_SOURCE_FILES}")
-target_sources       (Editor PRIVATE "${EDITOR_WPF_UI_FILES}")
-target_sources       (Editor PRIVATE "${EDITOR_WPF_RS_FILES}")
-target_sources       (Editor PRIVATE "${GENERATED_CONF_FILE}")
+# add_executable       (Editor "${EDITOR_SOURCE_FILES}")
+# target_sources       (Editor PRIVATE "${EDITOR_WPF_UI_FILES}")
+# target_sources       (Editor PRIVATE "${EDITOR_WPF_RS_FILES}")
+# target_sources       (Editor PRIVATE "${GENERATED_CONF_FILE}")
 
-set_property(TARGET Editor PROPERTY VS_PACKAGE_REFERENCES "SharpVectors_1.8.4"        )
-set_target_properties(Editor PROPERTIES VS_GLOBAL_EnableDefaultNoneItems "False"      )
-set_target_properties(Editor PROPERTIES VS_GLOBAL_UseWPF "True"                       )
-set_target_properties(Editor PROPERTIES DOTNET_SDK "Microsoft.NET.Sdk"                )
-set_target_properties(Editor PROPERTIES DOTNET_TARGET_FRAMEWORK "net8.0-windows"      )
-set_source_files_properties(${EDITOR_WPF_UI_FILES} PROPERTIES VS_XAML_TYPE "Page"     )
-set_source_files_properties(${EDITOR_APP_INP_FIL}  PROPERTIES VS_XAML_TYPE "ApplicationDefinition")
-set_source_files_properties(${EDITOR_WPF_RS_FILES} PROPERTIES VS_TOOL_OVERRIDE "Resource" )
+# set_property(TARGET Editor PROPERTY VS_PACKAGE_REFERENCES "SharpVectors_1.8.4"        )
+# set_target_properties(Editor PROPERTIES VS_GLOBAL_EnableDefaultNoneItems "False"      )
+# set_target_properties(Editor PROPERTIES VS_GLOBAL_UseWPF "True"                       )
+# set_target_properties(Editor PROPERTIES DOTNET_SDK "Microsoft.NET.Sdk"                )
+# set_target_properties(Editor PROPERTIES DOTNET_TARGET_FRAMEWORK "net8.0-windows"      )
+# set_source_files_properties(${EDITOR_WPF_UI_FILES} PROPERTIES VS_XAML_TYPE "Page"     )
+# set_source_files_properties(${EDITOR_APP_INP_FIL}  PROPERTIES VS_XAML_TYPE "ApplicationDefinition")
+# set_source_files_properties(${EDITOR_WPF_RS_FILES} PROPERTIES VS_TOOL_OVERRIDE "Resource" )
 
-add_dependencies    (Editor Engine)
+# add_dependencies    (Editor Engine)
