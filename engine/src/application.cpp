@@ -23,6 +23,12 @@ Engine::Application::Application(String title, u32 w, u32 h) {
 
 }
 
+Engine::String Engine::Application::get_title() { return _application_title; }
+Engine::u32 Engine::Application::get_x() { return _application_x; }
+Engine::u32 Engine::Application::get_y() { return _application_y; }
+Engine::u32 Engine::Application::get_w() { return _application_w; }
+Engine::u32 Engine::Application::get_h() { return _application_h; }
+
 int main() {
 	return 0;
 }
