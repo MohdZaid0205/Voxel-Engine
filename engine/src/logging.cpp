@@ -1,5 +1,7 @@
 #include "logging.hpp"
 
+Engine::u32 Engine::Console::__current_indentation = 0;
+
 Engine::String Engine::__fg_color_hex_to_ansi(Color val) {
 	u32 r = (val >> 24) & 0xff;
 	u32 g = (val >> 16) & 0xff;
@@ -19,13 +21,13 @@ Engine::String Engine::__get_banner(String of, Color fg, Color bg, Color xx) {
 	switch (P)
 	{
 	case Engine::LOW:
-		return std::format("{}[  {}  ]{}", __fg_color_hex_to_ansi(xx), of, "\x1b[0m");
+		return std::format("{}[{}]{}", __fg_color_hex_to_ansi(xx), of, "\x1b[0m");
 	case Engine::MED:
-		return std::format("{}[  {}  ]{}", __fg_color_hex_to_ansi(fg), of, "\x1b[0m");
+		return std::format("{}[{}]{}", __fg_color_hex_to_ansi(fg), of, "\x1b[0m");
 	case Engine::HIG:
-		return std::format("{}{}[  {}  ]{}", __fg_color_hex_to_ansi(0), __bg_color_hex_to_ansi(bg), of, "\x1b[0m");
+		return std::format("{}{}[{}]{}", __fg_color_hex_to_ansi(0), __bg_color_hex_to_ansi(bg), of, "\x1b[0m");
 	default:
-		return std::format("{}[  {}  ]{}", "", of, "");
+		return std::format("{}[{}]{}", "", of, "");
 	}
 }
 

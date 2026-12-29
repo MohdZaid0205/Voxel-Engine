@@ -126,8 +126,7 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::does(FArgs&& ...args) noexcept {
 	_does_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::Attempt(__get_highlight<HIG>("TO", ATTEMPT_COLOR_TO, ATTEMPT_COLOR_TO), args...);
-		Engine::Console::__current_indentation += 1;
+		Engine::Console::Attempt(__get_highlight<HIG>("┌ DOES", ATTEMPT_COLOR_TO, ATTEMPT_COLOR_TO), args...);
 		};
 	return *this;
 }
@@ -137,8 +136,7 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::pass(FArgs&& ...args) noexcept {
 	_pass_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::__current_indentation -= 1;
-		Engine::Console::Attempt(__get_highlight<HIG>("PASS", ATTEMPT_COLOR_PASS, ATTEMPT_COLOR_PASS), args...);
+		Engine::Console::Attempt(__get_highlight<HIG>("└ PASS", ATTEMPT_COLOR_PASS, ATTEMPT_COLOR_PASS), args...);
 		};
 	return *this;
 }
@@ -148,8 +146,7 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::warn(FArgs&& ...args) noexcept {
 	_warn_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::__current_indentation -= 1;
-		Engine::Console::Attempt(__get_highlight<HIG>("WARN", ATTEMPT_COLOR_WARN, ATTEMPT_COLOR_WARN), args...);
+		Engine::Console::Attempt(__get_highlight<HIG>("└ WARN", ATTEMPT_COLOR_WARN, ATTEMPT_COLOR_WARN), args...);
 		};
 	return *this;
 }
@@ -159,8 +156,7 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::fail(FArgs&& ...args) noexcept {
 	_fail_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::__current_indentation -= 1;
-		Engine::Console::Attempt(__get_highlight<HIG>("FAIL", ATTEMPT_COLOR_FAIL, ATTEMPT_COLOR_FAIL), args...);
+		Engine::Console::Attempt(__get_highlight<HIG>("└ FAIL", ATTEMPT_COLOR_FAIL, ATTEMPT_COLOR_FAIL), args...);
 		};
 	return *this;
 }
@@ -172,21 +168,24 @@ Engine::Attempt::Runner<Func, Args...>::execute(const String& context) {
 	_does_log();
 
 	if (!_prep(context)) {
-		Engine::Console::Error("[A] ->"_D, "PreparationPhaseFailed"_B);
-		Engine::Console::Error("[A] ->"_D, "Transaction aborted before execution as PreperationPhaseFailed"_D);
+		Engine::Console::Error("PreparationPhaseFailed"_B);
+		Engine::Console::Error(" -> "_D, "Transaction aborted before execution as PreperationPhaseFailed");
 		_fail_log();
 
 		return std::unexpected(Engine::Attempt::makeError("PreparationPhaseFailed", "The preparation hook returned false."));
 	}
 
-
-	_result = std::apply(_func, std::move(_args));
-	_eval = true;
+	Engine::Console::__current_indentation += 1;
+	{
+		_result = std::apply(_func, std::move(_args));
+		_eval = true;
+	}
+	Engine::Console::__current_indentation -= 1;
 
 	if (_result.has_value()) {
 		if (!_comp(context)) {
-			Engine::Console::Error("[A] ->"_D, "CompletionHookFailed"_B);
-			Engine::Console::Error("[A] ->"_D, "Main task succeeded, cleanup failed as CompletionHookFailed"_D);
+			Engine::Console::Error("CompletionHookFailed"_B);
+			Engine::Console::Error(" -> "_D, "Main task succeeded, cleanup failed as CompletionHookFailed");
 			_fail_log();
 
 			return std::unexpected(Engine::Attempt::makeError("CompletionHookFailed", "The completion hook returned false."));
@@ -197,25 +196,26 @@ Engine::Attempt::Runner<Func, Args...>::execute(const String& context) {
 		const auto& err = _result.error();
 
 		if (err.type == Status::Warning || err.type == Status::Recoverable_Warning) {
+			Engine::Console::Warn(err.name);
+			if (!err.mess.empty()) { Engine::Console::Warn(" -> "_D, err.mess); }
 			_warn_log();
-			Engine::Console::Warn("[A] ->"_D, err.name);
-			if (!err.mess.empty()) { Engine::Console::Warn("[A] ->"_D, err.mess); }
 		}
 		else {
+			Engine::Console::Error(err.name);
+			if (!err.mess.empty()) { Engine::Console::Error(" -> "_D, err.mess); }
 			_fail_log();
-			Engine::Console::Error("[A] ->"_D, err.name);
-			if (!err.mess.empty()) { Engine::Console::Error("[A] ->"_D, err.mess); }
 		}
 
 		if (err.type == Status::Recoverable_Error || err.type == Status::Recoverable_Warning) {
 			if (!_rest(err.name)) {
-				Engine::Console::Error("[A] ->"_D, "RecoveryHookFailed"_B);
-				Engine::Console::Error("[A] ->"_D, "The system failed to restore its previous state."_D);
+				Engine::Console::Error("RecoveryHookFailed"_B);
+				Engine::Console::Error(" -> "_D, "The system failed to restore its previous state.");
+				_fail_log();
 
 				return std::unexpected(Engine::Attempt::makeError("RecoveryHookFailed", "The recovery hook returned false."));
 			}
 			else {
-				Engine::Console::Info("[A] ->"_D, "Recovery restored the program state."_D);
+				Engine::Console::Info(" -> "_D, "Recovery restored the program state.");
 			}
 		}
 	}
