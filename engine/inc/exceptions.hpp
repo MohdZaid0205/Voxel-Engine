@@ -85,6 +85,7 @@ namespace Engine {
 	};
 
 	template<typename T> using Expected = std::expected<T, Attempt::Status>;
+	template<typename T> using Unexpected = std::unexpected<T>;
 }
 
 #pragma region Engine::Attempt Implementation

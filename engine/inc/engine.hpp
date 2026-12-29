@@ -9,9 +9,9 @@ namespace Engine {
 	namespace Startup {
 
 		namespace Flags {
-			bool isGlfwInit;
-			bool isGladInit;
-			bool isWindInit;
+			extern bool isGlfwInit;
+			extern bool isGladInit;
+			extern bool isWindInit;
 		}
 
 #pragma region Startup Initilization

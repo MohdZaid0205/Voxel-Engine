@@ -8,14 +8,17 @@ bool Engine::Startup::Flags::isWindInit = false;
 
 Engine::Expected<bool> initGlfw() {
 	// TODO: ...
+	return false;
 }
 
 Engine::Expected<bool> initGlad() {
 	// TODO: ...
+	return false;
 }
 
 Engine::Expected<bool> initWind() {
 	// TODO: ...
+	return false;
 }
 
 #pragma endregion
