@@ -79,7 +79,7 @@ int main() {
 		.pass("Engine::Startup::initGlfw"_D)
 		.fail("Engine::Startup::initGlfw"_D)
 		.execute();
-	auto find_app = Engine::Attempt::to(Engine::create_application)
+	auto build_app = Engine::Attempt::to(Engine::create_application)
 		.does("Engine::create_application()"_D)
 		.pass("Engine::create_application()"_D)
 		.fail("Engine::create_application()"_D)
@@ -90,8 +90,8 @@ int main() {
 		.fail("Engine::Startup::initGlad"_D)
 		.execute();
 
-	if (find_app.has_value()) {
-		auto application = find_app.value();
+	if (build_app.has_value()) {
+		auto application = build_app.value();
 		while (!glfwWindowShouldClose(application->get_window())) {
 			application->on_update();
 		}
