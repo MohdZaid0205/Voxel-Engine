@@ -72,6 +72,7 @@ Engine::Attempt::Status Engine::ApplicationUpdationException(String message){
 #pragma endregion
 
 int main() {
+	SetConsoleOutputCP(CP_UTF8);
 	auto init_glfw = Engine::Attempt::to(Engine::Startup::initGlfw)
 		.does("Engine::Startup::initGlfw")
 		.pass("Engine::Startup::initGlfw")

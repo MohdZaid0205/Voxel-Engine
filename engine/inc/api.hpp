@@ -45,6 +45,14 @@
     #define GLFW_EXPOSE_NATIVE_WIN32
     #include <GLFW/glfw3native.h>
     #include <windows.h>
+
+    #ifdef _WIN32
+        #ifndef WIN32_LEAN_AND_MEAN
+            #define WIN32_LEAN_AND_MEAN
+        #endif
+            #include <Windows.h>
+    #endif
+
 #pragma endregion
 
 
