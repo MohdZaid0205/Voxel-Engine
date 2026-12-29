@@ -49,9 +49,7 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 			Engine::Startup::Flags::isGladInit = true;
 }
 
-Engine::Expected<bool> initGlad() {
-	// TODO: ...
-	return false;
+	return Engine::Startup::Flags::isGladInit;
 }
 
 Engine::Expected<bool> initWind() {
