@@ -25,9 +25,9 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 	// TODO: wrap init into an attempt
 	if (!Engine::Startup::Flags::isGlfwInit)
 		auto init_glfw = Engine::Attempt::to(Engine::Startup::initGlfw)
-			.does("Engine::Startup::initGlfw")
-			.pass("Engine::Startup::initGlfw")
-			.fail("Engine::Startup::initGlfw")
+			.does("Engine::Startup::initGlfw"_D)
+			.pass("Engine::Startup::initGlfw"_D)
+			.fail("Engine::Startup::initGlfw"_D)
 			.execute();
 
 	if (!Engine::Startup::Flags::isGlfwInit)
@@ -38,9 +38,9 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 	// TODO: wrap init into an attempt
 	if (!Engine::Startup::Flags::isWindInit)
 		auto init_wind = Engine::Attempt::to(Engine::Startup::initWind, nullptr)
-			.does("Engine::Startup::initWind(nullptr)")
-			.pass("Engine::Startup::initWind(nullptr)")
-			.fail("Engine::Startup::initWind(nullptr)")
+			.does("Engine::Startup::initWind(nullptr)"_D)
+			.pass("Engine::Startup::initWind(nullptr)"_D)
+			.fail("Engine::Startup::initWind(nullptr)"_D)
 			.execute();
 
 	if (!Engine::Startup::Flags::isWindInit)

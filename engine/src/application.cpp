@@ -11,9 +11,9 @@ Engine::Application::Application(String title, u32 x, u32 y, u32 w, u32 h) {
 
 	// FIXME: make sure that before calling this glfw has been initilized properly
 	auto init_wind = Engine::Attempt::to(Engine::Startup::initWind, &_application_pointer)
-		.does("Engine::Startup::initWind(&_application_pointer)")
-		.pass("Engine::Startup::initWind(&_application_pointer)")
-		.fail("Engine::Startup::initWind(&_application_pointer)")
+		.does("Engine::Startup::initWind(&_application_pointer)"_D)
+		.pass("Engine::Startup::initWind(&_application_pointer)"_D)
+		.fail("Engine::Startup::initWind(&_application_pointer)"_D)
 		.execute();
 	glfwSetWindowTitle(_application_pointer, title.c_str());
 	glfwSetWindowSize(_application_pointer, w, h);
@@ -30,9 +30,9 @@ Engine::Application::Application(String title, u32 w, u32 h) {
 
 	// FIXME: make sure that before calling this glfw has been initilized properly
 	auto init_wind = Engine::Attempt::to(Engine::Startup::initWind, &_application_pointer)
-		.does("Engine::Startup::initWind(&_application_pointer)")
-		.pass("Engine::Startup::initWind(&_application_pointer)")
-		.fail("Engine::Startup::initWind(&_application_pointer)")
+		.does("Engine::Startup::initWind(&_application_pointer)"_D)
+		.pass("Engine::Startup::initWind(&_application_pointer)"_D)
+		.fail("Engine::Startup::initWind(&_application_pointer)"_D)
 		.execute();
 	glfwSetWindowTitle(_application_pointer, title.c_str());
 	glfwSetWindowSize(_application_pointer, w, h);
@@ -74,19 +74,19 @@ Engine::Attempt::Status Engine::ApplicationUpdationException(String message){
 int main() {
 	SetConsoleOutputCP(CP_UTF8);
 	auto init_glfw = Engine::Attempt::to(Engine::Startup::initGlfw)
-		.does("Engine::Startup::initGlfw")
-		.pass("Engine::Startup::initGlfw")
-		.fail("Engine::Startup::initGlfw")
+		.does("Engine::Startup::initGlfw"_D)
+		.pass("Engine::Startup::initGlfw"_D)
+		.fail("Engine::Startup::initGlfw"_D)
 		.execute();
 	auto application = Engine::Attempt::to(Engine::create_application)
-		.does("Engine::create_application()")
-		.pass("Engine::create_application()")
-		.fail("Engine::create_application()")
+		.does("Engine::create_application()"_D)
+		.pass("Engine::create_application()"_D)
+		.fail("Engine::create_application()"_D)
 		.execute();
 	auto init_glad = Engine::Attempt::to(Engine::Startup::initGlad)
-		.does("Engine::Startup::initGlad")
-		.pass("Engine::Startup::initGlad")
-		.fail("Engine::Startup::initGlad")
+		.does("Engine::Startup::initGlad"_D)
+		.pass("Engine::Startup::initGlad"_D)
+		.fail("Engine::Startup::initGlad"_D)
 		.execute();
 	//if (application.has_value())
 	return 0;
