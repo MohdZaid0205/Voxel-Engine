@@ -4,6 +4,10 @@
 #include "logging.hpp"
 #include "exceptions.hpp"
 
+#define DEFAULT_W 200
+#define DEFAULT_H 125
+#define DEFAULT_T "Voxel Engine"
+
 namespace Engine {
 
 	namespace Startup {
@@ -17,7 +21,7 @@ namespace Engine {
 #pragma region Startup Initilization
 		Expected<bool> initGlfw();
 		Expected<bool> initGlad();
-		Expected<bool> initWind();
+		Expected<bool> initWind(GLFWwindow** into);
 #pragma endregion
 	
 #pragma region Initlization Exceptions

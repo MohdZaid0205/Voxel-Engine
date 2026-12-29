@@ -10,7 +10,10 @@ Engine::Application::Application(String title, u32 x, u32 y, u32 w, u32 h) {
 	_application_h = h;
 	
 	// FIXME: make sure that before calling this glfw has been initilized properly
-	_application_pointer = glfwCreateWindow(w, h, title.c_str(), nullptr, nullptr);
+	Engine::Startup::initWind(&_application_pointer);
+	glfwSetWindowTitle(_application_pointer, title.c_str());
+	glfwSetWindowSize(_application_pointer, w, h);
+	glfwSetWindowPos(_application_pointer, x, y);
 }
 
 Engine::Application::Application(String title, u32 w, u32 h) {
@@ -20,9 +23,17 @@ Engine::Application::Application(String title, u32 w, u32 h) {
 	_application_w = w;
 	_application_h = h;
 
-	// FIXME: make sure that before calling this glfw has been initilized properly
-	_application_pointer = glfwCreateWindow(w, h, title.c_str(), nullptr, nullptr);
+	int x = 0;
+	int y = 0;
 
+	// FIXME: make sure that before calling this glfw has been initilized properly
+	Engine::Startup::initWind(&_application_pointer);
+	glfwSetWindowTitle(_application_pointer, title.c_str());
+	glfwSetWindowSize(_application_pointer, w, h);
+	glfwGetWindowPos(_application_pointer, &x, &y);
+
+	if (x >= 0) _application_x = x;
+	if (y >= 0) _application_y = y;
 }
 
 Engine::Application::~Application() = default;

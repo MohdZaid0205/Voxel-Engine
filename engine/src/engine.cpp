@@ -33,7 +33,7 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 
 	// TODO: wrap init into an attempt
 	if (!Engine::Startup::Flags::isWindInit)
-		Engine::Startup::initWind();
+		Engine::Startup::initWind(nullptr);
 
 	if (!Engine::Startup::Flags::isWindInit)
 		return Engine::Unexpected(
@@ -52,9 +52,21 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 	return Engine::Startup::Flags::isGladInit;
 }
 
-Engine::Expected<bool> initWind() {
-	// TODO: ...
-	return false;
+Engine::Expected<bool> Engine::Startup::initWind(GLFWwindow** container) {
+	if (!container)
+		return Engine::Startup::Flags::isWindInit;
+
+	*container = glfwCreateWindow(DEFAULT_W, DEFAULT_H, DEFAULT_T, nullptr, nullptr);
+	
+	if (*container) {
+		Engine::Startup::Flags::isWindInit = true;
+		glfwMakeContextCurrent(*container);
+	} else
+		return Engine::Unexpected(
+			Engine::Startup::WindInitilizationException("glfwCreateWindow() returned NULL"_B)
+		);
+
+	return Engine::Startup::Flags::isWindInit;
 }
 
 #pragma endregion
