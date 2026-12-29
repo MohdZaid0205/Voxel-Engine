@@ -9,7 +9,7 @@ namespace Engine {
 
 	class Application {
 
-	private:
+	protected:
 		String _application_title;
 		u32 _application_x;
 		u32 _application_y;
@@ -30,6 +30,7 @@ namespace Engine {
 		u32 get_y();
 		u32 get_w();
 		u32 get_h();
+		GLFWwindow* get_window();
 
 	public:
 		void set_title(String title);

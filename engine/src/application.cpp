@@ -53,6 +53,7 @@ Engine::u32 Engine::Application::get_x() { return _application_x; }
 Engine::u32 Engine::Application::get_y() { return _application_y; }
 Engine::u32 Engine::Application::get_w() { return _application_w; }
 Engine::u32 Engine::Application::get_h() { return _application_h; }
+GLFWwindow* Engine::Application::get_window() { return _application_pointer; }
 
 void Engine::Application::set_title(String title) { _application_title = title; }
 void Engine::Application::set_x(u32 x) { _application_x = x; }
@@ -78,7 +79,7 @@ int main() {
 		.pass("Engine::Startup::initGlfw"_D)
 		.fail("Engine::Startup::initGlfw"_D)
 		.execute();
-	auto application = Engine::Attempt::to(Engine::create_application)
+	auto find_app = Engine::Attempt::to(Engine::create_application)
 		.does("Engine::create_application()"_D)
 		.pass("Engine::create_application()"_D)
 		.fail("Engine::create_application()"_D)
@@ -88,6 +89,13 @@ int main() {
 		.pass("Engine::Startup::initGlad"_D)
 		.fail("Engine::Startup::initGlad"_D)
 		.execute();
-	//if (application.has_value())
+
+	if (find_app.has_value()) {
+		auto application = find_app.value();
+		while (!glfwWindowShouldClose(application->get_window())) {
+			application->on_update();
+		}
+	}
+
 	return 0;
 }
