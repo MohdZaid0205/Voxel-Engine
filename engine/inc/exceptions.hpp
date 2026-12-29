@@ -3,6 +3,11 @@
 #include "api.hpp"
 #include "logging.hpp"
 
+#define ATTEMPT_COLOR_TO 0x6666ff00
+#define ATTEMPT_COLOR_PASS 0x66ff6600
+#define ATTEMPT_COLOR_FAIL 0xff666600
+#define ATTEMPT_COLOR_WARN 0xffff6600
+
 namespace Engine {
 
 	// EXCEPTIONS AND WARNING ----------------------------------------------------------+
@@ -121,7 +126,8 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::does(FArgs&& ...args) noexcept {
 	_does_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::Info("[A] =>"_D, args...);
+		Engine::Console::Attempt(__get_highlight<HIG>("TO", ATTEMPT_COLOR_TO, ATTEMPT_COLOR_TO), args...);
+		Engine::Console::__current_indentation += 1;
 		};
 	return *this;
 }
@@ -131,7 +137,8 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::pass(FArgs&& ...args) noexcept {
 	_pass_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::Info("[A] P>"_D, args...);
+		Engine::Console::__current_indentation -= 1;
+		Engine::Console::Attempt(__get_highlight<HIG>("PASS", ATTEMPT_COLOR_PASS, ATTEMPT_COLOR_PASS), args...);
 		};
 	return *this;
 }
@@ -141,7 +148,8 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::warn(FArgs&& ...args) noexcept {
 	_warn_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::Warn("[A] W>"_D, args...);
+		Engine::Console::__current_indentation -= 1;
+		Engine::Console::Attempt(__get_highlight<HIG>("WARN", ATTEMPT_COLOR_WARN, ATTEMPT_COLOR_WARN), args...);
 		};
 	return *this;
 }
@@ -151,7 +159,8 @@ template<typename ...FArgs>
 inline Engine::Attempt::Runner<Func, Args...>&
 Engine::Attempt::Runner<Func, Args...>::fail(FArgs&& ...args) noexcept {
 	_fail_log = [...args = std::forward<FArgs>(args)]() mutable {
-		Engine::Console::Error("[A] F>"_D, args...);
+		Engine::Console::__current_indentation -= 1;
+		Engine::Console::Attempt(__get_highlight<HIG>("FAIL", ATTEMPT_COLOR_FAIL, ATTEMPT_COLOR_FAIL), args...);
 		};
 	return *this;
 }

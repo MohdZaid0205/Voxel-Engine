@@ -29,6 +29,11 @@
 #define ENGINE_CONSOLE_BG_ERR 0xff666600
 #define ENGINE_CONSOLE_XX_ERR ENGINE_CONSOLE_DISABLED
 
+#define ENGINE_CONSOLE_BA_ATT "ATT"
+#define ENGINE_CONSOLE_FG_ATT 0xffffff00
+#define ENGINE_CONSOLE_BG_ATT 0xffffff00
+#define ENGINE_CONSOLE_XX_ATT ENGINE_CONSOLE_DISABLED
+
 namespace Engine {
 
 	// Type aliases for terminal color -----------------------------------------------------------------------------+
@@ -75,6 +80,7 @@ namespace Engine {
 		template<LogPriority P = HIG, typename T, typename... Args>  void Debug(T msg, Args... args);
 		template<LogPriority P = HIG, typename T, typename... Args>  void Warn(T msg, Args... args);
 		template<LogPriority P = HIG, typename T, typename... Args>  void Error(T msg, Args... args);
+		template<LogPriority P = HIG, typename T, typename... Args>  void Attempt(T msg, Args... args);
 	};
 };
 
@@ -155,6 +161,18 @@ inline void Engine::__recurse_output() {
 			), ":", msg, args...
 		);
 	}
+
+	template<Engine::LogPriority P, typename T, typename ...Args>
+	void Engine::Console::Attempt(T msg, Args ...args) {
+		__recurse_output(
+			__get_banner<P>(
+				ENGINE_CONSOLE_BA_ATT,
+				ENGINE_CONSOLE_FG_ATT,
+				ENGINE_CONSOLE_BG_ATT,
+				ENGINE_CONSOLE_XX_ATT
+			), ":", msg, args...
+		);
+	}
 #else
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Log(T msg, Args ...args) {}
@@ -170,4 +188,6 @@ inline void Engine::__recurse_output() {
 
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Error(T msg, Args ...args) {}
+	template<Engine::LogPriority P, typename T, typename ...Args>
+	void Engine::Console::Attempt(T msg, Args ...args) {}
 #endif

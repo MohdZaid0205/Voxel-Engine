@@ -24,7 +24,11 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 
 	// TODO: wrap init into an attempt
 	if (!Engine::Startup::Flags::isGlfwInit)
-		Engine::Startup::initGlfw();
+		auto init_glfw = Engine::Attempt::to(Engine::Startup::initGlfw)
+			.does("Engine::Startup::initGlfw")
+			.pass("Engine::Startup::initGlfw")
+			.fail("Engine::Startup::initGlfw")
+			.execute();
 
 	if (!Engine::Startup::Flags::isGlfwInit)
 		return Engine::Unexpected(
@@ -33,7 +37,11 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 
 	// TODO: wrap init into an attempt
 	if (!Engine::Startup::Flags::isWindInit)
-		Engine::Startup::initWind(nullptr);
+		auto init_wind = Engine::Attempt::to(Engine::Startup::initWind, nullptr)
+			.does("Engine::Startup::initWind(nullptr)")
+			.pass("Engine::Startup::initWind(nullptr)")
+			.fail("Engine::Startup::initWind(nullptr)")
+			.execute();
 
 	if (!Engine::Startup::Flags::isWindInit)
 		return Engine::Unexpected(
