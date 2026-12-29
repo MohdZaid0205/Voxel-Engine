@@ -6,9 +6,19 @@ bool Engine::Startup::Flags::isWindInit = false;
 
 #pragma region Startup Initilization Implementation
 
-Engine::Expected<bool> initGlfw() {
-	// TODO: ...
-	return false;
+Engine::Expected<bool> Engine::Startup::initGlfw() {
+
+	if (!Engine::Startup::Flags::isGlfwInit) {
+		if (!glfwInit())
+			return Engine::Unexpected(
+				Engine::Startup::GlfwInitilizationException("glfwInit() returned false"_B)
+			);
+		else
+			Engine::Startup::Flags::isGlfwInit = true;
+	}
+		
+	return Engine::Startup::Flags::isGlfwInit;
+}
 }
 
 Engine::Expected<bool> initGlad() {

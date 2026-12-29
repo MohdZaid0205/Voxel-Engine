@@ -3,6 +3,7 @@
 #include "api.hpp"
 #include "logging.hpp"
 #include "exceptions.hpp"
+#include "engine.hpp"
 
 namespace Engine {
 
