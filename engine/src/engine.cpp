@@ -8,6 +8,8 @@ bool Engine::Startup::Flags::isWindInit = false;
 
 Engine::Expected<bool> Engine::Startup::initGlfw() {
 
+	ENABLE_TRACE();
+
 	if (!Engine::Startup::Flags::isGlfwInit) {
 		if (!glfwInit())
 			return Engine::Unexpected(
@@ -21,6 +23,8 @@ Engine::Expected<bool> Engine::Startup::initGlfw() {
 }
 
 Engine::Expected<bool> Engine::Startup::initGlad() {
+
+	ENABLE_TRACE();
 
 	// TODO: wrap init into an attempt
 	if (!Engine::Startup::Flags::isGlfwInit)
@@ -61,6 +65,9 @@ Engine::Expected<bool> Engine::Startup::initGlad() {
 }
 
 Engine::Expected<bool> Engine::Startup::initWind(GLFWwindow** container) {
+	
+	ENABLE_TRACE();
+
 	if (!container)
 		return Engine::Startup::Flags::isWindInit;
 

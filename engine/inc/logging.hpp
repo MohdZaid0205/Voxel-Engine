@@ -34,6 +34,12 @@
 #define ENGINE_CONSOLE_BG_ATT 0xffffff00
 #define ENGINE_CONSOLE_XX_ATT ENGINE_CONSOLE_DISABLED
 
+Engine::String operator"" _H(const char* str, Engine::u64 len);	// highlight
+Engine::String operator"" _B(const char* str, Engine::u64 len);	// bold
+Engine::String operator"" _D(const char* str, Engine::u64 len);	// dim
+Engine::String operator"" _U(const char* str, Engine::u64 len);	// underline
+Engine::String operator"" _I(const char* str, Engine::u64 len);	// italics
+
 namespace Engine {
 
 	// Type aliases for terminal color -----------------------------------------------------------------------------+
@@ -73,10 +79,10 @@ namespace Engine {
 
 	template<typename T, typename... Arg> void __recurse_output(T item, Arg... args);
 	inline void __recurse_output();
-	inline void __indents_output();
+	inline void __indents_output(i32 l);
 
 	namespace Console {
-		extern u32 __current_indentation;
+		extern i32 __current_indentation;
 		template<LogPriority P = HIG, typename T, typename... Args>  void Log(T msg, Args... args);
 		template<LogPriority P = HIG, typename T, typename... Args>  void Info(T msg, Args... args);
 		template<LogPriority P = HIG, typename T, typename... Args>  void Debug(T msg, Args... args);
@@ -84,13 +90,22 @@ namespace Engine {
 		template<LogPriority P = HIG, typename T, typename... Args>  void Error(T msg, Args... args);
 		template<LogPriority P = HIG, typename T, typename... Args>  void Attempt(T msg, Args... args);
 	};
+
+	struct Trace {
+		std::string name;
+		explicit Trace(std::string loc)
+			: name(loc) {
+			Console::Log("->"_D, name);
+		}
+		~Trace() {
+			Console::Log("<-"_D, name);
+		}
+	};
+
 };
 
-Engine::String operator"" _H(const char* str, Engine::u64 len);	// highlight
-Engine::String operator"" _B(const char* str, Engine::u64 len);	// bold
-Engine::String operator"" _D(const char* str, Engine::u64 len);	// dim
-Engine::String operator"" _U(const char* str, Engine::u64 len);	// underline
-Engine::String operator"" _I(const char* str, Engine::u64 len);	// italics
+// MACROS
+#define ENABLE_TRACE() Engine::Trace trace(__FUNCTION__);
 
 // IMPLEMENTATION (Templated functions cannot be placed in .cpp files apparently)
 
@@ -103,15 +118,15 @@ inline void Engine::__recurse_output() {
 	std::cout << std::endl;
 }
 
-inline void Engine::__indents_output() {
-	for (int i = 0; i < Engine::Console::__current_indentation; i++)
+inline void Engine::__indents_output(i32 l) {
+	for (i32 i = 0; i < Engine::Console::__current_indentation + l; i++)
 		std::cout << "      | ";
 }
 
 #ifdef _DEBUG
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Log(T msg, Args ...args) {
-		__indents_output();
+		__indents_output(-1);
 		__recurse_output(
 			__get_banner<P>(
 				ENGINE_CONSOLE_BA_LOG,
@@ -124,7 +139,7 @@ inline void Engine::__indents_output() {
 
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Info(T msg, Args ...args) {
-		__indents_output();
+		__indents_output(-1);
 		__recurse_output(
 			__get_banner<P>(
 				ENGINE_CONSOLE_BA_INF,
@@ -137,7 +152,7 @@ inline void Engine::__indents_output() {
 
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Debug(T msg, Args ...args) {
-		__indents_output();
+		__indents_output(-1);
 		__recurse_output(
 			__get_banner<P>(
 				ENGINE_CONSOLE_BA_DBG,
@@ -150,7 +165,7 @@ inline void Engine::__indents_output() {
 
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Warn(T msg, Args ...args) {
-		__indents_output();
+		__indents_output(-1);
 		__recurse_output(
 			__get_banner<P>(
 				ENGINE_CONSOLE_BA_WRN,
@@ -163,7 +178,7 @@ inline void Engine::__indents_output() {
 
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Error(T msg, Args ...args) {
-		__indents_output();
+		__indents_output(-1);
 		__recurse_output(
 			__get_banner<P>(
 				ENGINE_CONSOLE_BA_ERR,
@@ -176,7 +191,7 @@ inline void Engine::__indents_output() {
 
 	template<Engine::LogPriority P, typename T, typename ...Args>
 	void Engine::Console::Attempt(T msg, Args ...args) {
-		__indents_output();
+		__indents_output(0);
 		__recurse_output(
 			__get_banner<P>(
 				ENGINE_CONSOLE_BA_ATT,

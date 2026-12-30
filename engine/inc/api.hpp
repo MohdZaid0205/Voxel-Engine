@@ -19,6 +19,8 @@
     #include <limits>
     #include <cstdint>
     #include <string>
+    #include <string_view>
+    #include <source_location>
     #include <iostream>
     #include <format>
     #include <exception>

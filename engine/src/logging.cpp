@@ -1,6 +1,6 @@
 #include "logging.hpp"
 
-Engine::u32 Engine::Console::__current_indentation = 0;
+Engine::i32 Engine::Console::__current_indentation = 0;
 
 Engine::String Engine::__fg_color_hex_to_ansi(Color val) {
 	u32 r = (val >> 24) & 0xff;
